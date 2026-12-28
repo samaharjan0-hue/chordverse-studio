@@ -424,15 +424,57 @@ $('togglePaperThemeBtn').addEventListener('click', () => {
   darkPaper = !darkPaper;
   $('chordPaper').classList.toggle('dark-paper', darkPaper);
 });
-$('autoScrollBtn').addEventListener('click', () => {
-  if (autoScrollTimer) {
-    clearInterval(autoScrollTimer);
-    autoScrollTimer = null;
-    $('autoScrollBtn').textContent = '▶ Scroll';
-  } else {
-    autoScrollTimer = setInterval(() => window.scrollBy(0, 1), 45);
-    $('autoScrollBtn').textContent = '⏸ Scrolling';
+let autoScrollRaf = null;
+let autoScrollLastTs = 0;
+let autoScrollRemainder = 0;
+
+function stopAutoScroll() {
+  if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+  autoScrollRaf = null;
+  autoScrollLastTs = 0;
+  autoScrollRemainder = 0;
+  $('autoScrollBtn').textContent = '▶ Scroll';
+  $('autoScrollBtn').classList.remove('btn-amber');
+}
+
+function startAutoScroll() {
+  if (autoScrollRaf) return;
+  $('autoScrollBtn').textContent = '⏸ Scrolling';
+  $('autoScrollBtn').classList.add('btn-amber');
+  autoScrollLastTs = performance.now();
+  autoScrollRemainder = 0;
+
+  function step(now) {
+    const dt = Math.min(0.1, (now - autoScrollLastTs) / 1000);
+    autoScrollLastTs = now;
+    const speedLevel = Number($('scrollSpeedSlider')?.value || 3); // 1..10
+    const pxPerSec = speedLevel * 12; // 12 px/s (very slow) to 120 px/s (fast)
+    autoScrollRemainder += pxPerSec * dt;
+    const dy = Math.floor(autoScrollRemainder);
+    if (dy >= 1) {
+      window.scrollBy(0, dy);
+      autoScrollRemainder -= dy;
+    }
+    // Auto-stop gracefully at bottom of page
+    if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2)) {
+      stopAutoScroll();
+      return;
+    }
+    autoScrollRaf = requestAnimationFrame(step);
   }
+  autoScrollRaf = requestAnimationFrame(step);
+}
+
+$('autoScrollBtn').addEventListener('click', () => {
+  if (autoScrollRaf) {
+    stopAutoScroll();
+  } else {
+    startAutoScroll();
+  }
+});
+
+$('scrollSpeedSlider').addEventListener('input', (e) => {
+  $('scrollSpeedVal').textContent = e.target.value;
 });
 
 // ─── Trending Worldwide Releases ────────────────────────────────────────────
