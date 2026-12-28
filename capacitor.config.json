@@ -1,0 +1,16 @@
+{
+  "appId": "com.chordcraft.studio",
+  "appName": "ChordCraft Studio",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#0b1020"
+    }
+  }
+}
+
