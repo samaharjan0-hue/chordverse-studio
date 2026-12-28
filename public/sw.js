@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chordverse-v6';
+const CACHE_NAME = 'chordverse-v7';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
