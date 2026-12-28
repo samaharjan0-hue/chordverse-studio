@@ -1,0 +1,14 @@
+{
+  "name": "chordcraft-studio",
+  "version": "1.0.0",
+  "description": "Global Vocal, Guitar (Acoustic/Electric/Classical/Bass/12-String), Ukulele & Piano Training, Auto Chords & Lyrics with Strict Track+Artist Verification, and Chromatic Tuner (Web + iOS/Android PWA & Capacitor)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
+
