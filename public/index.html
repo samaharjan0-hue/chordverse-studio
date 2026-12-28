@@ -11,7 +11,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icon.svg" />
-  <link rel="stylesheet" href="/styles.css?v=5" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
 </head>
 <body>
   <header class="topbar">
@@ -235,6 +235,11 @@
             <button class="btn btn-sm" id="capoUpBtn">Capo +</button>
             <button class="btn btn-sm" id="simplifyChordsBtn">✨ Simple Chords: OFF</button>
             <button class="btn btn-sm" id="autoScrollBtn">▶ Scroll</button>
+            <label style="display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:4px 8px;font-size:11.5px;color:#cbd5e1;" title="Auto-Scroll Speed">
+              <span>Speed</span>
+              <input id="scrollSpeedSlider" type="range" min="1" max="10" step="1" value="3" style="width:66px;accent-color:var(--amber);cursor:pointer;" />
+              <strong id="scrollSpeedVal" style="color:var(--amber-2);min-width:18px;text-align:center;">3</strong>
+            </label>
             <button class="btn btn-sm" id="fontDownBtn">A-</button>
             <button class="btn btn-sm" id="fontUpBtn">A+</button>
             <button class="btn btn-sm" id="togglePaperThemeBtn">🌗 Paper</button>
@@ -546,6 +551,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/app.js?v=5"></script>
+  <script type="module" src="/js/app.js?v=6"></script>
 </body>
 </html>
