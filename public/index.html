@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070911" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ChordVerse" />
+  <title>ChordVerse — Global Studio, Beginner Vocal Coach, Chords & Tuner</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css?v=5" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brandHomeBtn">
+      <div class="brand-icon">♪</div>
+      <div>
+        <h1>Chord<span>Verse</span></h1>
+        <small>Global Studio &amp; Auto-Chords</small>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Main navigation">
+      <button class="nav-tab active" data-tab="discover">🧭 Discover</button>
+      <button class="nav-tab" data-tab="chords">🎸 Global Songs &amp; Chords</button>
+      <button class="nav-tab" data-tab="training">🎓 Training Studio</button>
+      <button class="nav-tab" data-tab="tuner">🎯 Tuner</button>
+      <button class="nav-tab" data-tab="mobile">📱 iOS &amp; Android</button>
+    </nav>
+
+    <div class="top-actions">
+      <div class="bpm-pill" title="Global Studio Metronome">
+        <span id="topBpmLabel">96 BPM</span>
+        <input id="topBpmSlider" type="range" min="50" max="180" value="96" />
+        <button id="topMetronomeBtn" class="btn btn-sm" style="padding:4px 8px;">🔊</button>
+      </div>
+      <button id="installPwaBtn" class="btn btn-success btn-sm" style="display:none;">Install App</button>
+      <button id="openSettingsBtn" class="btn btn-sm">⚙ 429 Shield</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ═══════════ TAB 0: DISCOVER (ChordVerse Hero + 4 Studios) ═══════════ -->
+    <section id="tab-discover" class="tab-panel active">
+      <div class="hero-banner">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Auto-Sync Active across 7 Platforms &amp; 17+ World Languages
+          </div>
+          <h2 class="hero-title">
+            Train Vocals, Guitar, Ukulele &amp; Piano.<br />
+            <span class="grad-text">Instant Chords &amp; Lyrics for Every Release.</span>
+          </h2>
+          <p class="hero-desc">
+            Play real-time synthesized instruments, learn to sing in pitch step-by-step as a beginner, explore songs in any language, or auto-generate verified chords &amp; lyrics from new music releases.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-amber" id="heroAutoGenBtn">✨ Auto-Generate Chords &amp; Lyrics</button>
+            <button class="btn" id="heroOpenTrainingBtn">▷ Open Training Studio</button>
+          </div>
+        </div>
+
+        <div class="hero-search-card">
+          <div class="hero-search-label">🔍 Find Any Song or Language</div>
+          <form id="heroSearchForm" class="hero-search-row">
+            <input id="heroSearchInput" class="input" type="search" placeholder="e.g. Nepali, Sajjan, Ed Sheeran, BTS..." />
+            <button type="submit" class="btn btn-primary" style="padding:0 18px;">Go</button>
+          </form>
+          <div class="hero-lang-pills">
+            <button type="button" class="hero-lang-pill" data-hero-lang="English" data-qt="Perfect" data-qa="Ed Sheeran">English</button>
+            <button type="button" class="hero-lang-pill" data-hero-lang="Nepali" data-qt="Hijo Aaja (Kurakani)" data-qa="Nepali Acoustic Sessions">नेपाली</button>
+            <button type="button" class="hero-lang-pill" data-hero-lang="Hindi" data-qt="Tum Hi Ho" data-qa="Arijit Singh">हिन्दी</button>
+            <button type="button" class="hero-lang-pill" data-hero-lang="Spanish" data-qt="Despacito" data-qa="Luis Fonsi">Español</button>
+            <button type="button" class="hero-lang-pill" data-hero-lang="Korean" data-qt="Spring Day" data-qa="BTS">한국어</button>
+            <button type="button" class="hero-lang-pill" data-hero-lang="Japanese" data-qt="Lemon" data-qa="Kenshi Yonezu">日本語</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Training Studios 4-Card Row -->
+      <div class="section-header-row">
+        <h2>🎛 Interactive Training Studios</h2>
+        <button class="section-link" id="openAllStudiosBtn">Open All →</button>
+      </div>
+      <div class="studio-cards-grid">
+        <div class="studio-card" data-open-studio="vocal">
+          <div class="studio-icon-box rose">🎤</div>
+          <h3>Vocal Training (Beginner Coach)</h3>
+          <p>Sing-along live pitch matching coach, beginner range finder, guided scale warm-ups &amp; breath pacer.</p>
+        </div>
+        <div class="studio-card" data-open-studio="guitar">
+          <div class="studio-icon-box amber">🎸</div>
+          <h3>All Types of Guitar</h3>
+          <p>Acoustic, Electric, Classical, Bass &amp; 12-String fretboards, tunings &amp; strumming.</p>
+        </div>
+        <div class="studio-card" data-open-studio="ukulele">
+          <div class="studio-icon-box emerald">🌴</div>
+          <h3>Ukulele Studio</h3>
+          <p>Soprano, Concert, Tenor (GCEA) &amp; Baritone (DGBE) chords &amp; island strums.</p>
+        </div>
+        <div class="studio-card" data-open-studio="piano">
+          <div class="studio-icon-box violet">🎹</div>
+          <h3>Piano &amp; Keys</h3>
+          <p>Playable 2-octave keyboard, chord/scale highlighter &amp; ear training.</p>
+        </div>
+      </div>
+
+      <!-- Trending Worldwide Releases right on Discover -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h3 style="font-size:15px;font-weight:700;">🌍 Live Global New Releases (Click Any Song to Auto-Generate Chords)</h3>
+            <small style="color:var(--muted);">Auto-synced with global music charts — verified track &amp; artist match guaranteed.</small>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm region-btn" data-region="global">Global / US</button>
+            <button class="btn btn-sm region-btn" data-region="in">India / South Asia</button>
+            <button class="btn btn-sm region-btn" data-region="kr">Korea</button>
+            <button class="btn btn-sm region-btn" data-region="jp">Japan</button>
+            <button class="btn btn-sm region-btn" data-region="es">Latin</button>
+            <button class="btn btn-sm region-btn" data-region="uk">UK</button>
+          </div>
+        </div>
+        <div id="trendingGrid" class="trending-grid">
+          <div style="color:var(--muted);font-size:13px;">Loading live worldwide releases...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ TAB 1: GLOBAL SONGS, CHORDS & LYRICS ═══════════ -->
+    <section id="tab-chords" class="tab-panel">
+      <!-- Unified Global Song Search Bar & Results Display -->
+      <div class="card">
+        <form id="globalQuickSearchForm" class="quick-search-bar">
+          <div style="flex:1;position:relative;">
+            <input id="globalSongSearchInput" class="input" type="search" placeholder="🔍 Search any song or artist worldwide (Nepali, Hindi, English, K-Pop, J-Pop, Spanish...)..." autocomplete="off" />
+          </div>
+          <button type="submit" id="globalSongSearchBtn" class="btn btn-amber">Search Songs</button>
+          <button type="button" id="clearSongSearchBtn" class="btn" style="display:none;">Clear</button>
+        </form>
+        <div id="searchResultsWrap" style="display:none;margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong id="searchResultsHeading" style="font-size:13px;color:var(--amber-2);">Search Results</strong>
+            <small style="color:var(--muted);">Click any song to verify &amp; display chords + lyrics</small>
+          </div>
+          <div id="searchResultsGrid" class="search-results-grid"></div>
+        </div>
+      </div>
+
+      <!-- Strict Verification Form -->
+      <div class="card">
+        <form id="songSearchForm">
+          <div class="search-grid">
+            <div>
+              <label class="field-label" for="trackInput">Song Title (Any Language)</label>
+              <input id="trackInput" class="input" type="text" placeholder="e.g. Hijo Aaja, Perfect, Tum Hi Ho, Spring Day..." />
+            </div>
+            <div>
+              <label class="field-label" for="artistInput">Artist Name (Strict Match)</label>
+              <input id="artistInput" class="input" type="text" placeholder="e.g. Ed Sheeran, Arijit Singh, BTS..." />
+            </div>
+            <div>
+              <label class="field-label" for="urlInput">Or Music Platform Link (Spotify / YouTube / SoundCloud)</label>
+              <input id="urlInput" class="input" type="url" placeholder="https://open.spotify.com/track/... or YouTube URL" />
+            </div>
+            <div>
+              <button type="submit" id="resolveBtn" class="btn btn-amber" style="width:100%; height:42px;">
+                ✨ Generate Chords
+              </button>
+            </div>
+          </div>
+
+          <div class="chips-row">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;margin-right:8px;cursor:pointer;">
+              <input id="strictToggle" type="checkbox" checked />
+              <strong>Strict Track + Artist Verification</strong>
+            </label>
+            <button type="button" class="chip lang-chip" data-quick-track="Hijo Aaja (Kurakani)" data-quick-artist="Nepali Acoustic Sessions">🇳🇵 Nepali</button>
+            <button type="button" class="chip lang-chip" data-quick-track="Perfect" data-quick-artist="Ed Sheeran">🇬🇧 English</button>
+            <button type="button" class="chip lang-chip" data-quick-track="Tum Hi Ho" data-quick-artist="Arijit Singh">🇮🇳 Hindi</button>
+            <button type="button" class="chip lang-chip" data-quick-track="Despacito" data-quick-artist="Luis Fonsi">🇪🇸 Spanish</button>
+            <button type="button" class="chip lang-chip" data-quick-track="Spring Day" data-quick-artist="BTS">🇰🇷 Korean</button>
+            <button type="button" class="chip lang-chip" data-quick-track="Lemon" data-quick-artist="Kenshi Yonezu">🇯🇵 Japanese</button>
+            <button type="button" class="chip" id="openCustomLyricsBtn">+ Paste Any Lyrics</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Live Verification Status Log -->
+      <div class="status-log-box">
+        <div class="status-log-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong style="font-size:13px;">Live Verification Status Log</strong>
+            <span id="verifiedBanner" class="verified-banner idle">Ready — Strict Verification Active</span>
+          </div>
+          <span id="engineBadge" style="font-size:11px;color:var(--muted);">429 Quota Shield: ON</span>
+        </div>
+        <div id="statusLogEntries" class="log-entries">
+          <div class="log-line"><span class="log-time">[READY]</span><span class="log-info">Search or enter any song title + artist. Mismatched songs are strictly rejected.</span></div>
+        </div>
+      </div>
+
+      <!-- Active Chord & Lyric Sheet (Exact Tight Picture-1 Layout) -->
+      <div class="card" id="songSheetCard">
+        <div class="sheet-toolbar">
+          <div class="song-meta-header">
+            <div id="songArtworkWrap" class="song-artwork">🎸</div>
+            <div>
+              <h2 id="songTitleDisplay" style="font-size:20px;font-weight:800;">Hijo Aaja (Kurakani)</h2>
+              <div id="songArtistDisplay" style="font-size:13px;color:var(--muted);">Nepali Acoustic Sessions</div>
+              <div id="songMetaBadges" class="meta-badges"></div>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <button class="btn btn-amber btn-sm" id="practiceSingingThisSongBtn">🎤 Sing &amp; Match Pitch</button>
+            <select id="sheetInstrumentSelect" class="select" style="width:auto;padding:6px 10px;font-size:12px;">
+              <option value="acoustic">Acoustic Guitar</option>
+              <option value="electric">Electric Guitar</option>
+              <option value="classical">Classical Guitar</option>
+              <option value="12string">12-String Guitar</option>
+              <option value="ukulele">Ukulele</option>
+              <option value="piano">Piano</option>
+              <option value="bass">Bass Guitar</option>
+            </select>
+            <button class="btn btn-sm" id="transposeDownBtn">Transpose -</button>
+            <span id="transposeVal" style="font-size:12px;font-weight:700;min-width:34px;text-align:center;">0 st</span>
+            <button class="btn btn-sm" id="transposeUpBtn">Transpose +</button>
+            <button class="btn btn-sm" id="capoDownBtn">Capo -</button>
+            <span id="capoVal" style="font-size:12px;font-weight:700;min-width:52px;text-align:center;color:var(--amber-2);">Capo 0</span>
+            <button class="btn btn-sm" id="capoUpBtn">Capo +</button>
+            <button class="btn btn-sm" id="simplifyChordsBtn">✨ Simple Chords: OFF</button>
+            <button class="btn btn-sm" id="autoScrollBtn">▶ Scroll</button>
+            <button class="btn btn-sm" id="fontDownBtn">A-</button>
+            <button class="btn btn-sm" id="fontUpBtn">A+</button>
+            <button class="btn btn-sm" id="togglePaperThemeBtn">🌗 Paper</button>
+          </div>
+        </div>
+
+        <div id="audioPreviewWrap" style="display:none;margin-bottom:12px;">
+          <audio id="songPreviewAudio" controls style="width:100%;height:34px;"></audio>
+        </div>
+
+        <div id="chordPaper" class="chord-paper"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ TAB 2: TRAINING STUDIO (BEGINNER-FRIENDLY!) ═══════════ -->
+    <section id="tab-training" class="tab-panel">
+      <div class="sub-tabs">
+        <button class="btn btn-amber training-sub-btn" data-sub="vocal">🎤 Vocal Coach (Beginner)</button>
+        <button class="btn training-sub-btn" data-sub="guitar">🎸 All Guitar Types</button>
+        <button class="btn training-sub-btn" data-sub="ukulele">🌴 Ukulele Studio</button>
+        <button class="btn training-sub-btn" data-sub="piano">🎹 Piano &amp; Keys</button>
+      </div>
+
+      <!-- VOCAL TRAINING — BEGINNER SING-ALONG PITCH MATCHING COACH -->
+      <div id="sub-vocal" class="training-sub-panel">
+        <div class="beginner-banner">
+          <div>
+            <strong style="font-size:15px;">🌟 Beginner Vocal Mode — Learn to Sing a Song in Pitch!</strong>
+            <div style="font-size:12.5px;color:#cbd5e1;margin-top:3px;">
+              Step 1: Pick a song &amp; tap <strong>🔊 Hear Target Note</strong> · Step 2: Tap <strong>🎙 Start Singing</strong> · Step 3: Keep the glowing ball inside the <strong>green Target Zone</strong>!
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="vocalScoreBadge" class="verified-banner ok">Match Score: 0% · Streak: 0</span>
+          </div>
+        </div>
+
+        <div class="pitch-coach-grid">
+          <!-- Left: Live Visual Pitch Matching Highway -->
+          <div class="card" style="margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <h3 style="font-size:16px;font-weight:800;">🎯 Live Sing-Along Pitch Matcher</h3>
+                <small style="color:var(--muted);">Sing the highlighted lyric line and match the green target zone</small>
+              </div>
+              <select id="vocalSongSelect" class="select" style="width:auto;font-size:12.5px;padding:6px 10px;">
+                <option value="hijo">🇳🇵 Hijo Aaja (Nepali Acoustic)</option>
+                <option value="perfect">🇬🇧 Perfect (Ed Sheeran)</option>
+                <option value="tumhiho">🇮🇳 Tum Hi Ho (Hindi)</option>
+                <option value="happy">🎂 Easy Beginner Melody (C-Major)</option>
+                <option value="current">🎵 Currently Loaded Song</option>
+              </select>
+            </div>
+
+            <div class="pitch-highway-wrap">
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+                <span>Target Note: <strong id="coachTargetNote" style="color:#34d399;font-family:var(--mono);">G4 (392 Hz)</strong></span>
+                <span>Your Voice: <strong id="coachUserNote" style="color:var(--amber-2);font-family:var(--mono);">Waiting...</strong></span>
+              </div>
+
+              <div class="pitch-highway">
+                <div style="position:absolute;top:6px;left:10px;font-size:10px;color:#fca5a5;">⬆ Too High (Sharp)</div>
+                <div class="pitch-target-band">✓ TARGET PITCH ZONE</div>
+                <div id="pitchVoiceBall" class="pitch-voice-ball">🎤</div>
+                <div style="position:absolute;bottom:6px;left:10px;font-size:10px;color:#93c5fd;">⬇ Too Low (Flat)</div>
+              </div>
+
+              <div id="coachActiveLyric" style="text-align:center;font-size:17px;font-weight:800;color:#fff;margin:8px 0;">
+                "Hijo aaja timro mero kurakani hudai"
+              </div>
+              <div id="coachGuidanceText" class="pitch-cue-box">
+                Tap "🔊 Hear Target Note" first, then press "🎙 Start Singing" and hum or sing the line!
+              </div>
+
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+                <button id="playTargetNoteBtn" class="btn btn-primary btn-sm">🔊 Hear Target Note</button>
+                <button id="startPitchCoachBtn" class="btn btn-amber btn-sm">🎙 Start Singing &amp; Match Pitch</button>
+                <button id="stopPitchCoachBtn" class="btn btn-sm" style="display:none;">⏹ Stop Mic</button>
+                <button id="prevPhraseBtn" class="btn btn-sm">← Prev Line</button>
+                <button id="nextPhraseBtn" class="btn btn-sm">Next Line →</button>
+              </div>
+            </div>
+
+            <div id="singPhraseList" class="sing-phrase-list"></div>
+          </div>
+
+          <!-- Right: Beginner Warmups, Breath Pacer & Voice Range -->
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card" style="margin:0;">
+              <h3 style="font-size:15px;font-weight:700;">🎵 Step-by-Step Beginner Warmups</h3>
+              <p style="font-size:12px;color:var(--muted);margin:4px 0 10px;">Tap any warmup to hear piano guide notes &amp; sing along.</p>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <button class="btn vocal-scale-btn" data-scale="major">1. Easy 5-Note Warmup (Do-Re-Mi-Fa-So)</button>
+                <button class="btn vocal-scale-btn" data-scale="arpeggio">2. Smooth Arpeggio (C - E - G - C5)</button>
+                <button class="btn vocal-scale-btn" data-scale="pentatonic">3. Pop / Bollywood Pentatonic Flow</button>
+                <button class="btn vocal-scale-btn" data-scale="octave">4. Octave Siren (Warm up high notes)</button>
+              </div>
+              <div id="vocalScaleNow" style="margin-top:10px;font-family:var(--mono);font-size:12.5px;color:var(--amber-2);">Ready to play warmup...</div>
+            </div>
+
+            <div class="card" style="margin:0;text-align:center;">
+              <h3 style="font-size:15px;font-weight:700;">🌬 Beginner Breath Support Pacer</h3>
+              <div id="breathRing" class="breath-ring">Ready</div>
+              <div style="display:flex;justify-content:center;gap:8px;">
+                <button id="startBreathBtn" class="btn btn-amber btn-sm">▶ Start 4-4-6 Breath</button>
+                <button id="stopBreathBtn" class="btn btn-sm">⏹ Stop</button>
+              </div>
+              <div id="vocalRangeText" style="font-size:12px;color:var(--muted);margin-top:12px;">Your Range: Lowest -- | Highest -- | Voice: --</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL TYPES OF GUITAR TRAINING -->
+      <div id="sub-guitar" class="training-sub-panel" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div>
+              <h3 style="font-size:16px;font-weight:700;">🎸 Interactive Guitar Chord &amp; Strumming Trainer</h3>
+              <small style="color:var(--muted);">Beginner-friendly finger diagrams — switch guitar type &amp; tap any chord to hear it strummed!</small>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="guitarTypeSelect" class="select" style="width:auto;">
+                <option value="acoustic">Acoustic Steel-String</option>
+                <option value="electric">Electric Guitar</option>
+                <option value="classical">Classical Nylon-String</option>
+                <option value="12string">12-String Guitar</option>
+                <option value="bass">Bass Guitar (4/5-String)</option>
+              </select>
+              <button id="metronomeToggleBtn" class="btn btn-sm">🥁 Metronome: OFF</button>
+              <input id="metronomeBpm" type="number" value="96" min="40" max="200" class="input" style="width:74px;padding:6px 8px;" />
+              <span style="font-size:12px;color:var(--muted);">BPM</span>
+            </div>
+          </div>
+          <div id="guitarChordGrid" class="chord-grid"></div>
+        </div>
+      </div>
+
+      <!-- UKULELE TRAINING -->
+      <div id="sub-ukulele" class="training-sub-panel" style="display:none;">
+        <div class="card">
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:4px;">🌴 Ukulele Interactive Chord &amp; Island Strum Trainer (G-C-E-A)</h3>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">Beginner Island Strum: <strong>D - D U - U D U</strong> · Click any chord to hear bright ukulele sound!</p>
+          <div id="ukuleleChordGrid" class="chord-grid"></div>
+        </div>
+      </div>
+
+      <!-- PIANO TRAINING -->
+      <div id="sub-piano" class="training-sub-panel" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h3 style="font-size:16px;font-weight:700;">🎹 Interactive Playable Piano &amp; Chord Visualizer</h3>
+              <small style="color:var(--muted);">Highlighted gold keys show beginners exactly which keys to press!</small>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <select id="pianoChordSelect" class="select" style="width:auto;">
+                <option value="C">C Major</option>
+                <option value="G">G Major</option>
+                <option value="D">D Major</option>
+                <option value="Em7">Em7</option>
+                <option value="Cadd9">Cadd9</option>
+                <option value="Am7">Am7</option>
+                <option value="Fmaj7">Fmaj7</option>
+                <option value="Bm">B Minor</option>
+                <option value="Dm7">Dm7</option>
+              </select>
+              <button id="playPianoChordBtn" class="btn btn-amber btn-sm">▶ Play Chord</button>
+            </div>
+          </div>
+          <div class="piano-wrap">
+            <div id="pianoKeyboard" class="piano-keys"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ TAB 3: CHROMATIC & INSTRUMENT TUNER ═══════════ -->
+    <section id="tab-tuner" class="tab-panel">
+      <div class="card tuner-shell">
+        <h2 style="font-size:20px;font-weight:800;">🎯 Precision Chromatic &amp; Instrument Tuner</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:4px;">Supports Vocal, Acoustic/Electric/Classical/12-String Guitar, Ukulele, Bass &amp; Piano</p>
+
+        <div style="margin:14px auto;max-width:380px;">
+          <select id="tunerPresetSelect" class="select"></select>
+        </div>
+
+        <div id="tunerNoteDisplay" class="tuner-note">--</div>
+        <div id="tunerFreqDisplay" style="font-family:var(--mono);font-size:14px;color:var(--muted);">0.0 Hz · 0 cents</div>
+        <div id="tunerStatusText" style="font-size:13px;font-weight:700;margin-top:6px;color:var(--amber-2);">Click "Start Microphone" or tap a reference string below</div>
+
+        <div class="tuner-gauge">
+          <div class="tuner-center-line"></div>
+          <div id="tunerNeedle" class="tuner-needle"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--mono);">
+          <span>-50¢ (Flat ♭)</span>
+          <span>0¢ (In Tune)</span>
+          <span>+50¢ (Sharp ♯)</span>
+        </div>
+
+        <div style="margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button id="startTunerMicBtn" class="btn btn-amber">🎙 Start Microphone Tuner</button>
+          <button id="stopTunerMicBtn" class="btn" style="display:none;">⏹ Stop Mic</button>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Reference Pitch Tones (Tap any string to hear exact note)</div>
+          <div id="tunerStringsRow" class="string-buttons"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ TAB 4: iOS & ANDROID APP INSTALL ═══════════ -->
+    <section id="tab-mobile" class="tab-panel">
+      <div class="card">
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:8px;">📱 Install ChordVerse on iOS, Android &amp; Worldwide</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Installable Progressive Web App (PWA) with offline support + Capacitor native config.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+          <div class="card" style="margin:0;background:var(--surface-2);">
+            <h3 style="font-size:15px;margin-bottom:6px;">🍎 iPhone &amp; iPad (iOS)</h3>
+            <ol style="padding-left:18px;font-size:13px;color:#cbd5e1;line-height:1.7;">
+              <li>Open your Worldwide HTTPS link in <strong>Safari</strong>.</li>
+              <li>Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.</li>
+              <li>Launch full-screen like a native iOS app!</li>
+            </ol>
+          </div>
+          <div class="card" style="margin:0;background:var(--surface-2);">
+            <h3 style="font-size:15px;margin-bottom:6px;">🤖 Android Phone &amp; Tablet</h3>
+            <ol style="padding-left:18px;font-size:13px;color:#cbd5e1;line-height:1.7;">
+              <li>Open your Worldwide HTTPS link in <strong>Chrome</strong>.</li>
+              <li>Tap <strong>Install App</strong> (or ⋮ menu → Install app).</li>
+              <li>ChordVerse installs to your Android home screen!</li>
+            </ol>
+          </div>
+          <div class="card" style="margin:0;background:var(--surface-2);">
+            <h3 style="font-size:15px;margin-bottom:6px;">🌍 Worldwide Access</h3>
+            <p style="font-size:13px;color:#cbd5e1;line-height:1.6;">
+              Current URL: <strong id="currentOriginDisplay" style="color:var(--amber-2);word-break:break-all;"></strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav">
+    <button class="mobile-nav-btn active" data-tab="discover"><span>🧭</span><span>Discover</span></button>
+    <button class="mobile-nav-btn" data-tab="chords"><span>🎸</span><span>Chords</span></button>
+    <button class="mobile-nav-btn" data-tab="training"><span>🎤</span><span>Train</span></button>
+    <button class="mobile-nav-btn" data-tab="tuner"><span>🎯</span><span>Tuner</span></button>
+    <button class="mobile-nav-btn" data-tab="mobile"><span>📱</span><span>App</span></button>
+  </nav>
+
+  <!-- Chord Diagram Popup Modal -->
+  <div id="chordModal" class="modal-backdrop">
+    <div class="modal-box" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="chordModalTitle" style="font-size:18px;font-weight:800;">Chord</h3>
+        <button class="btn btn-sm" id="closeChordModalBtn">✕</button>
+      </div>
+      <div id="chordModalDiagram" style="background:#fff;border-radius:12px;padding:14px;display:inline-block;margin:8px auto;"></div>
+      <div style="margin-top:12px;display:flex;justify-content:center;gap:8px;">
+        <button id="strumModalChordBtn" class="btn btn-amber">🔊 Play Chord</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Gemini 429 Shield Modal -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:17px;font-weight:800;">⚙ AI Engine &amp; HTTP 429 Quota Shield</h3>
+        <button class="btn btn-sm" id="closeSettingsBtn">✕</button>
+      </div>
+      <p style="font-size:12px;color:#34d399;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);padding:10px;border-radius:10px;margin-bottom:14px;">
+        <strong>HTTP 429 Fixed:</strong> ChordVerse works 100% automatically with ZERO API key via its Built-in Harmonic Engine. Optional Gemini API keys automatically fail over across models and to the built-in engine on 429/404 with zero errors.
+      </p>
+      <div style="margin-bottom:12px;">
+        <label class="field-label" for="geminiKeyInput">Optional Google Gemini API Key</label>
+        <input id="geminiKeyInput" class="input" type="password" placeholder="AIza... (optional)" />
+      </div>
+      <div style="margin-bottom:16px;">
+        <label class="field-label" for="geminiModelSelect">Gemini Model (Auto-Fallback on 404 &amp; 429)</label>
+        <select id="geminiModelSelect" class="select">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Fast / High Quota)</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash (Fallback)</option>
+        </select>
+      </div>
+      <button id="saveSettingsBtn" class="btn btn-amber" style="width:100%;">Save Settings</button>
+    </div>
+  </div>
+
+  <!-- Custom Lyrics Auto-Align Modal -->
+  <div id="customLyricsModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:17px;font-weight:800;">✍ Auto-Align Chords to Any Lyrics</h3>
+        <button class="btn btn-sm" id="closeCustomLyricsBtn">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <input id="customTitleInput" class="input" placeholder="Song Title" />
+        <input id="customArtistInput" class="input" placeholder="Artist Name" />
+      </div>
+      <textarea id="customLyricsInput" class="textarea" rows="8" placeholder="Paste lyrics in any language..."></textarea>
+      <button id="submitCustomLyricsBtn" class="btn btn-amber" style="width:100%;margin-top:10px;">✨ Auto-Generate Chords Above Lyrics</button>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js?v=5"></script>
+</body>
+</html>
