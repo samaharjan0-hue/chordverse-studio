@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: chordverse-studio
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: ""
+    startCommand: node server.mjs
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
