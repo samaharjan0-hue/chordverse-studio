@@ -1,0 +1,19 @@
+{
+  "name": "ChordCraft Studio — Global Chords, Lyrics, Training & Tuner",
+  "short_name": "ChordCraft",
+  "description": "Vocal, All Guitars, Ukulele & Piano Training, Automatic Global Chords & Lyrics with Strict Verification, and Chromatic Tuner.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
